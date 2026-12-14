@@ -76,6 +76,11 @@ let
     wtype
     # Annotate runs ffmpeg and ffprobe; the headless build includes libx264.
     ffmpeg-headless
+    # Meeting capture reads the sink list through pactl and records every
+    # output's monitor through pw-record. Without them it follows only the
+    # default output, so a call playing elsewhere is digitally silent.
+    pipewire
+    pulseaudio
   ];
   # Every Git dependency Cargo.lock pins, with the revision its output hash was
   # computed from. scripts/check-nix-git-pins.py fails a pull request that bumps

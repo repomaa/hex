@@ -102,6 +102,11 @@ overrides:
       - wl-clipboard
       - wtype
       - xdg-utils
+      # Meeting capture reads the sink list through pactl and records every
+      # output's monitor through pw-record; without them, recordings follow
+      # only the default output.
+      - pulseaudio-utils
+      - pipewire
   # Library names, so Fedora and openSUSE resolve them to their own packages.
   rpm:
     depends:
@@ -120,6 +125,9 @@ overrides:
       - wl-clipboard
       - wtype
       - xdg-utils
+      # Meeting capture reads the sink list through pactl; without it,
+      # recordings follow only the default output.
+      - pulseaudio-utils
 rpm:
   group: Applications/Productivity
   summary: Hex voice dictation by Anomaly
